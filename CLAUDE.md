@@ -45,7 +45,8 @@ Un agent qui pilote un ordinateur ne devine jamais : il regarde, agit, puis vér
 Les erreurs se lisent, elles ne se contournent pas :
 - `STALE_REF` : l'écran a changé ; nouvelle capture, nouvelle référence. Une référence ne se garde jamais d'une
   capture à l'autre.
-- `AMBIGUOUS_TARGET` : deux éléments se ressemblent ; on précise la zone.
+- `AMBIGUOUS_TARGET` : deux éléments se ressemblent, ou un élément sans nom n'a pas pu être prouvé unique ; on
+  précise la zone ou on le vise autrement. Le moteur refuse d'agir plutôt que de risquer le mauvais élément.
 - Un nouvel essai seulement si `error.disposition.retry` vaut `safe`, en suivant `recovery.strategy`.
 
 ## 4. Voir les agents travailler (notre différence)
@@ -57,7 +58,8 @@ Les erreurs se lisent, elles ne se contournent pas :
   session (`session start --cursor` ou `cursor-overlay enable --label … --accent …`).
 - **À notre style** : la couleur (`--accent`) est la teinte du rôle de l'agent dans CIS ; l'étiquette (`--label`) dit
   le geste en français, une majuscule au début, sur une ligne ; au clic, pas de halo ni d'onde : une petite animation
-  du curseur lui-même. Pas de lueur, pas de bordure.
+  du curseur lui-même. Pas de lueur, pas de bordure. Le moteur le permet sans être touché : `--no-ripple` et
+  `--no-highlight` retirent l'onde et le contour, `--image` et `--pointer-image` dessinent le curseur depuis nos PNG.
 - **La trace** (`trace show`, `trace export`) est la source de l'Atelier de CIS et du rejeu geste par geste : on lit
   ce que l'outil a vraiment fait, on n'invente aucun geste.
 
